@@ -1,0 +1,268 @@
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+.ppt{font-family:var(--font-sans);width:100%;background:#fff;padding:20px;border-radius:var(--border-radius-lg)}
+.progress-bar{height:3px;background:#e8e8e8;border-radius:2px;margin-bottom:16px;overflow:hidden}
+.progress-fill{height:100%;background:#185FA5;border-radius:2px;transition:width 0.3s ease}
+.slide-counter{font-size:12px;color:#888;text-align:center;margin-bottom:10px;letter-spacing:0.04em}
+.slide{display:none;border:1px solid #e8e8e8;border-radius:12px;padding:32px 36px 28px;min-height:360px;background:#fff;animation:sIn 0.2s ease}
+.slide.active{display:block}
+@keyframes sIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
+.nav{display:flex;align-items:center;gap:10px;margin-top:16px}
+.nav-btn{flex:1;display:flex;align-items:center;justify-content:center;gap:6px;padding:10px 0;font-size:14px;font-weight:500;cursor:pointer;border-radius:8px;border:1px solid #ddd;background:#fff;color:#222;transition:background 0.15s}
+.nav-btn:hover{background:#f5f5f5}
+.nav-btn:disabled{opacity:0.3;cursor:default}
+.nav-btn.primary{background:#185FA5;color:#fff;border-color:#185FA5}
+.nav-btn.primary:hover{background:#0C447C}
+.dots{display:flex;gap:8px;align-items:center;justify-content:center;flex:1}
+.dot{width:8px;height:8px;border-radius:50%;background:#ddd;cursor:pointer;transition:all 0.2s}
+.dot.active{background:#185FA5;width:20px;border-radius:4px}
+.tag{display:inline-flex;align-items:center;gap:4px;font-size:11px;font-weight:500;padding:3px 10px;border-radius:6px}
+.tag-blue{background:#E6F1FB;color:#0C447C}
+.tag-green{background:#EAF3DE;color:#27500A}
+.tag-red{background:#FCEBEB;color:#791F1F}
+.tag-amber{background:#FAEEDA;color:#633806}
+.section-label{font-size:11px;font-weight:500;letter-spacing:0.07em;color:#999;text-transform:uppercase;margin-bottom:8px}
+.slide-title{font-size:20px;font-weight:500;color:#111;margin-bottom:6px;line-height:1.3}
+.slide-sub{font-size:14px;color:#666;margin-bottom:24px;line-height:1.6}
+.divider{height:1px;background:#f0f0f0;margin:20px 0}
+.tip-box{display:flex;gap:10px;align-items:flex-start;padding:12px 14px;background:#E6F1FB;border-radius:8px;margin-top:16px}
+.tip-box i{color:#185FA5;font-size:16px;flex-shrink:0;margin-top:1px}
+.tip-box span{font-size:13px;color:#0C447C;line-height:1.6}
+.req-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.req-card{border-radius:12px;border:1px solid #e8e8e8;padding:16px 18px;background:#fff}
+.req-icon{width:36px;height:36px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:18px;margin-bottom:12px}
+.req-icon.green{background:#EAF3DE;color:#3B6D11}
+.req-icon.red{background:#FCEBEB;color:#A32D2D}
+.req-title{font-size:14px;font-weight:500;color:#111;margin-bottom:5px}
+.req-body{font-size:13px;color:#666;line-height:1.6}
+.steps{display:flex;flex-direction:column;gap:4px}
+.step{display:flex;align-items:flex-start;gap:14px;padding:14px 0;border-bottom:1px solid #f0f0f0}
+.step:last-child{border-bottom:none}
+.step-num{width:30px;height:30px;border-radius:50%;background:#185FA5;color:#fff;font-size:13px;font-weight:500;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.step-title{font-size:14px;font-weight:500;color:#111;margin-bottom:3px}
+.step-desc{font-size:13px;color:#666;line-height:1.6}
+.mock-wrap{border:1px solid #e8e8e8;border-radius:12px;overflow:hidden}
+.mock-bar{padding:8px 12px;background:#f8f8f8;border-bottom:1px solid #e8e8e8;display:flex;align-items:center;gap:8px}
+.mock-bar-title{font-size:12px;color:#888}
+.mock-table{width:100%;border-collapse:collapse;font-size:12px;table-layout:fixed}
+.mock-table th{padding:8px 10px;text-align:left;font-weight:500;font-size:11px;color:#888;border-bottom:1px solid #e8e8e8;background:#f8f8f8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mock-table th.hl{background:#E6F1FB;color:#0C447C}
+.mock-table td{padding:8px 10px;border-bottom:1px solid #f0f0f0;color:#333;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mock-table td.hl{background:#f4f9ff}
+.mock-table tr:last-child td{border-bottom:none}
+.cb{width:14px;height:14px;border-radius:3px;display:inline-flex;align-items:center;justify-content:center;border:1.5px solid #ccc;flex-shrink:0;vertical-align:middle}
+.cb.on{background:#185FA5;border-color:#185FA5;color:#fff}
+.s-badge{font-size:11px;padding:2px 8px;border-radius:12px;font-weight:500;white-space:nowrap}
+.s-pending{background:#FAEEDA;color:#633806}
+.s-orders{background:#EAF3DE;color:#27500A}
+.new-col-label{display:flex;align-items:center;gap:4px}
+.flow{display:flex;flex-direction:column;gap:0}
+.fstep{display:flex;align-items:center;gap:14px;padding:14px 16px;border:1px solid #e8e8e8;border-radius:12px;background:#fff;margin-bottom:4px}
+.ficon{width:38px;height:38px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0}
+.ficon.blue{background:#E6F1FB;color:#185FA5}
+.ficon.amber{background:#FAEEDA;color:#854F0B}
+.ficon.green{background:#EAF3DE;color:#3B6D11}
+.ftext strong{font-size:14px;font-weight:500;color:#111;display:block;margin-bottom:2px}
+.ftext span{font-size:13px;color:#666}
+.farrow{text-align:center;padding:2px 0;color:#ccc;font-size:14px}
+.cover-chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.cover-chip{font-size:12px;padding:4px 12px;border-radius:8px;border:1px solid #e8e8e8;color:#888}
+</style>
+
+<div class="ppt">
+  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px">
+    <span class="slide-counter" id="counter">Slide 1 of 5</span>
+    <div class="dots" id="dots"></div>
+  </div>
+  <div class="progress-bar"><div class="progress-fill" id="prog" style="width:20%"></div></div>
+
+  <div class="slide active" id="s1">
+    <div class="tag tag-blue" style="margin-bottom:16px"><i class="ti ti-clipboard-list" aria-hidden="true" style="font-size:13px"></i> Feature requirement</div>
+    <div class="slide-title">Independent checkbox column<br>for Job Order (0215A)</div>
+    <div class="slide-sub">Freely mark any rows → filter to view only marked ones using the existing grid filter</div>
+    <div class="divider"></div>
+    <div class="cover-chips">
+      <div class="cover-chip"><i class="ti ti-layout-grid" aria-hidden="true" style="font-size:13px;vertical-align:-2px;margin-right:4px"></i>Module: 0215A</div>
+      <div class="cover-chip"><i class="ti ti-table" aria-hidden="true" style="font-size:13px;vertical-align:-2px;margin-right:4px"></i>Job Order Masterlist</div>
+      <div class="cover-chip"><i class="ti ti-refresh" aria-hidden="true" style="font-size:13px;vertical-align:-2px;margin-right:4px"></i>Revised requirement</div>
+    </div>
+    <div class="tip-box" style="margin-top:20px">
+      <i class="ti ti-bulb" aria-hidden="true"></i>
+      <span>Use the arrow buttons or dots above to navigate. This deck has 5 slides covering scope, workflow, grid layout, and filter usage.</span>
+    </div>
+  </div>
+
+  <div class="slide" id="s2">
+    <div class="section-label">Slide 2 — Scope</div>
+    <div class="slide-title">What's needed vs. what's not</div>
+    <div class="slide-sub">One requires development, one reuses existing UI</div>
+    <div class="req-grid">
+      <div class="req-card" style="border:2px solid #3B6D11">
+        <div class="req-icon green"><i class="ti ti-circle-check" aria-hidden="true"></i></div>
+        <div class="tag tag-green" style="margin-bottom:10px">Required</div>
+        <div class="req-title">New independent checkbox column</div>
+        <div class="req-body">A dedicated column separate from existing Select. Users tick rows freely — any status (Pending, Orders, etc.), no restrictions.</div>
+      </div>
+      <div class="req-card">
+        <div class="req-icon red"><i class="ti ti-circle-x" aria-hidden="true"></i></div>
+        <div class="tag tag-red" style="margin-bottom:10px">Not needed</div>
+        <div class="req-title">Custom "show checked only" filter</div>
+        <div class="req-body">No new filter component needed. The existing grid filter row already handles this — select ✓ in the new column's filter cell.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="slide" id="s3">
+    <div class="section-label">Slide 3 — Workflow</div>
+    <div class="slide-title">How users will use this</div>
+    <div class="slide-sub">3 steps, all using familiar ERP interactions</div>
+    <div class="steps">
+      <div class="step">
+        <div class="step-num">1</div>
+        <div>
+          <div class="step-title">Tick the rows you want</div>
+          <div class="step-desc">Click the new Mark checkbox on any rows — no status restriction. Pending, Orders, any type. Mark as many as needed.</div>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">2</div>
+        <div>
+          <div class="step-title">Filter by ✓ in the Mark column</div>
+          <div class="step-desc">Open the grid's existing filter row → click the Mark column's filter cell → select ✓. The grid collapses to show only your marked rows.</div>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">3</div>
+        <div>
+          <div class="step-title">Review or act on the selection</div>
+          <div class="step-desc">Work with the filtered subset — review, print, or proceed. Clear the filter to return to the full list.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="slide" id="s4">
+    <div class="section-label">Slide 4 — Grid layout</div>
+    <div class="slide-title">Where the new column appears</div>
+    <div class="slide-sub">Placed after the existing Select column, highlighted in blue</div>
+    <div class="mock-wrap">
+      <div class="mock-bar">
+        <i class="ti ti-table" aria-hidden="true" style="font-size:14px;color:#aaa"></i>
+        <span class="mock-bar-title">Job Order Masterlist — 0215A</span>
+        <span class="tag tag-blue" style="margin-left:auto">New column</span>
+      </div>
+      <table class="mock-table">
+        <thead>
+          <tr>
+            <th style="width:52px">Select</th>
+            <th class="hl" style="width:58px"><div class="new-col-label"><i class="ti ti-bookmark" aria-hidden="true" style="font-size:12px"></i> Mark</div></th>
+            <th style="width:70px">Model</th>
+            <th style="width:70px">Product</th>
+            <th style="width:80px">Job status</th>
+            <th style="width:90px">Job type</th>
+            <th style="width:60px">Flute</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><div class="cb"></div></td>
+            <td class="hl"><div class="cb on"><i class="ti ti-check" style="font-size:10px"></i></div></td>
+            <td style="color:#999">GKC…</td><td style="color:#999">GKC…</td>
+            <td><span class="s-badge s-pending">Pending</span></td>
+            <td style="color:#999">Revised Ite…</td><td style="color:#999">C</td>
+          </tr>
+          <tr>
+            <td><div class="cb"></div></td>
+            <td class="hl"><div class="cb"></div></td>
+            <td style="color:#999">GKC…</td><td style="color:#999">GKC…</td>
+            <td><span class="s-badge s-pending">Pending</span></td>
+            <td style="color:#999">New Item</td><td style="color:#999">C</td>
+          </tr>
+          <tr>
+            <td><div class="cb on"><i class="ti ti-check" style="font-size:10px"></i></div></td>
+            <td class="hl"><div class="cb on"><i class="ti ti-check" style="font-size:10px"></i></div></td>
+            <td style="color:#999">GPC…</td><td style="color:#999">GPC…</td>
+            <td><span class="s-badge s-orders">Orders</span></td>
+            <td style="color:#999">Revised Ite…</td><td style="color:#999">C</td>
+          </tr>
+          <tr>
+            <td><div class="cb"></div></td>
+            <td class="hl"><div class="cb on"><i class="ti ti-check" style="font-size:10px"></i></div></td>
+            <td style="color:#999">GKC…</td><td style="color:#999">GKC…</td>
+            <td><span class="s-badge s-pending">Pending</span></td>
+            <td style="color:#999">Buffer Stock</td><td style="color:#999">B</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="tip-box" style="margin-top:14px">
+      <i class="ti ti-info-circle" aria-hidden="true"></i>
+      <span>Mark and Select are independent — ticking one does not affect the other.</span>
+    </div>
+  </div>
+
+  <div class="slide" id="s5">
+    <div class="section-label">Slide 5 — Filter reuse</div>
+    <div class="slide-title">No new filter UI required</div>
+    <div class="slide-sub">The existing grid filter row does the job</div>
+    <div class="flow">
+      <div class="fstep">
+        <div class="ficon blue"><i class="ti ti-checkbox" aria-hidden="true"></i></div>
+        <div class="ftext">
+          <strong>Tick desired rows in the Mark column</strong>
+          <span>Any status, any quantity — completely unrestricted</span>
+        </div>
+      </div>
+      <div class="farrow"><i class="ti ti-arrow-down" aria-hidden="true"></i></div>
+      <div class="fstep">
+        <div class="ficon amber"><i class="ti ti-filter" aria-hidden="true"></i></div>
+        <div class="ftext">
+          <strong>Filter row → Mark column → select ✓</strong>
+          <span>Uses the built-in grid filter — no new component to build</span>
+        </div>
+      </div>
+      <div class="farrow"><i class="ti ti-arrow-down" aria-hidden="true"></i></div>
+      <div class="fstep">
+        <div class="ficon green"><i class="ti ti-list-check" aria-hidden="true"></i></div>
+        <div class="ftext">
+          <strong>Grid shows only marked rows</strong>
+          <span>Selective view ready — clear filter to return to full list</span>
+        </div>
+      </div>
+    </div>
+    <div class="tip-box" style="margin-top:14px;background:#EAF3DE">
+      <i class="ti ti-note" aria-hidden="true" style="color:#3B6D11"></i>
+      <span style="color:#27500A">Dev note: Mark state should persist during the session (survive pagination) but does not need to persist after navigating away.</span>
+    </div>
+  </div>
+
+  <div class="nav">
+    <button class="nav-btn" id="prevBtn" onclick="go(-1)" disabled>
+      <i class="ti ti-arrow-left" aria-hidden="true" style="font-size:16px"></i> Back
+    </button>
+    <button class="nav-btn primary" id="nextBtn" onclick="go(1)">
+      Next <i class="ti ti-arrow-right" aria-hidden="true" style="font-size:16px"></i>
+    </button>
+  </div>
+</div>
+
+<script>
+let cur=0,tot=5;
+const dotsEl=document.getElementById('dots');
+for(let i=0;i<tot;i++){const d=document.createElement('div');d.className='dot'+(i===0?' active':'');d.onclick=()=>goTo(i);dotsEl.appendChild(d);}
+function goTo(n){
+  document.getElementById('s'+(cur+1)).classList.remove('active');
+  dotsEl.children[cur].classList.remove('active');
+  cur=n;
+  document.getElementById('s'+(cur+1)).classList.add('active');
+  dotsEl.children[cur].classList.add('active');
+  document.getElementById('prog').style.width=((cur+1)/tot*100)+'%';
+  document.getElementById('counter').textContent='Slide '+(cur+1)+' of '+tot;
+  document.getElementById('prevBtn').disabled=cur===0;
+  const nb=document.getElementById('nextBtn');
+  if(cur===tot-1){nb.innerHTML='Done';nb.disabled=true;}
+  else{nb.innerHTML='Next <i class="ti ti-arrow-right" aria-hidden="true" style="font-size:16px"></i>';nb.disabled=false;}
+}
+function go(d){goTo(cur+d);}
+</script>
